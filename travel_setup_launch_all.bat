@@ -31,7 +31,37 @@ echo Listing MIDI devices...
 %PYTHON% -c "import mido; print('--- INPUTS ---'); print('\n'.join(mido.get_input_names())); print('--- OUTPUTS ---'); print('\n'.join(mido.get_output_names()))"
 
 echo ----------------------------------------
-+
+
+REM --- Ensure virtual MIDI ports exist in loopMIDI registry ---
+echo Checking virtual MIDI port configuration...
+set RESTART_LOOPMIDI=0
+
+reg query "HKCU\Software\Tobias Erichsen\loopMIDI\Ports" /v "PIONEER DDJ-SX" >nul 2>&1
+if errorlevel 1 (
+    echo Creating virtual port: PIONEER DDJ-SX...
+    reg add "HKCU\Software\Tobias Erichsen\loopMIDI\Ports" /v "PIONEER DDJ-SX" /t REG_DWORD /d 1 /f
+    set RESTART_LOOPMIDI=1
+) else (
+    echo Virtual port PIONEER DDJ-SX already configured.
+)
+
+reg query "HKCU\Software\Tobias Erichsen\loopMIDI\Ports" /v "Virtual Minilab3" >nul 2>&1
+if errorlevel 1 (
+    echo Creating virtual port: Virtual Minilab3...
+    reg add "HKCU\Software\Tobias Erichsen\loopMIDI\Ports" /v "Virtual Minilab3" /t REG_DWORD /d 1 /f
+    set RESTART_LOOPMIDI=1
+) else (
+    echo Virtual port Virtual Minilab3 already configured.
+)
+
+if "%RESTART_LOOPMIDI%"=="1" (
+    echo Restarting loopMIDI to activate new virtual ports...
+    taskkill /IM loopMIDI.exe /F >nul 2>&1
+    timeout /t 1 >nul
+    start "" "C:\Program Files (x86)\Tobias Erichsen\loopMIDI\loopMIDI.exe"
+    timeout /t 4
+)
+
 REM --- Check REQUIRED MIDI devices ---
 echo Checking required MIDI devices...
 
@@ -63,7 +93,7 @@ REM --- Run Python scripts ---
 start "" "%PYTHON%" "C:\Users\User\Desktop\ProjetsIT\RekordJog_DJControl\RekordJog_DJControl.py"
 
 if "%RUN_MINILAB%"=="1" (
-    start "" "%PYTHON%" "C:\Users\User\Desktop\ProjetsIT\RekordJog_mine\Arturia_Minilab3.py"
+    start "" "%PYTHON%" "C:\Users\User\Desktop\ProjetsIT\RekordJog_Minilab\Arturia_Minilab3.py"
 )
 
 timeout /t 3
