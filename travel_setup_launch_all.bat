@@ -96,10 +96,12 @@ if "%RUN_MINILAB%"=="1" (
     start "" "%PYTHON%" "C:\Users\User\Desktop\ProjetsIT\RekordJog_Minilab\Arturia_Minilab3.py"
 )
 
-timeout /t 3
+@REM For startup sequences purposes, launch of Rekordbox is now done by RekordJog_Minilab
 
-REM --- Launch Rekordbox ---
-start "" "C:\Program Files\rekordbox\rekordbox 7.2.11\rekordbox.exe"
+@REM timeout /t 3
+
+@REM REM --- Launch Rekordbox ---
+@REM start "" "C:\Program Files\rekordbox\rekordbox 7.2.11\rekordbox.exe"
 
 echo All programs launched.
 pause
