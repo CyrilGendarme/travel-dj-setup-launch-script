@@ -3,28 +3,7 @@ set PYTHON=C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe
 
 echo Starting everything...
 
-REM --- Check if loopMIDI is already running ---
-tasklist /FI "IMAGENAME eq loopMIDI.exe" | find /I "loopMIDI.exe" >nul
-
-if errorlevel 1 (
-    echo loopMIDI not running → starting it...
-    start "" "C:\Program Files (x86)\Tobias Erichsen\loopMIDI\loopMIDI.exe"
-) else (
-    echo loopMIDI already running.
-)
-
-timeout /t 3
-
-REM --- Check if Rekordbox is running and kill it ---
-tasklist /FI "IMAGENAME eq rekordbox.exe" | find /I "rekordbox.exe" >nul
-
-if not errorlevel 1 (
-    echo Rekordbox is running → closing it...
-    taskkill /IM rekordbox.exe /F
-    timeout /t 3
-) else (
-    echo Rekordbox not running.
-)
+call "%~dp0travel_setup_common_startup.bat"
 
 REM --- List MIDI devices using mido ---
 echo Listing MIDI devices...

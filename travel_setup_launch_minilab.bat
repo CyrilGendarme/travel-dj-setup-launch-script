@@ -3,14 +3,7 @@ set PYTHON=C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe
 
 echo Starting Minilab setup...
 
-REM --- Check if loopMIDI is already running ---
-tasklist /FI "IMAGENAME eq loopMIDI.exe" | find /I "loopMIDI.exe" >nul
-
-if errorlevel 1 (
-    echo loopMIDI not running → starting it...
-    start "" "C:\Program Files (x86)\Tobias Erichsen\loopMIDI\loopMIDI.exe"
-    timeout /t 3
-)
+call "%~dp0travel_setup_common_startup.bat"
 
 REM --- Configure virtual MIDI ports for Minilab-only setup ---
 echo Checking virtual MIDI port configuration...
